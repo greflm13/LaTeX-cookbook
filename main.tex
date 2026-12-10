@@ -1,41 +1,147 @@
 \documentclass[
-twoside=true,
-openright,
-fontsize=9pt,
-a5paper,
-final
+    fontsize=9pt,
+    paper=a5,
+    twoside,
+    openright
 ]{scrbook}
-\usepackage[bottom=20mm,inner=15mm,outer=10mm,top=10mm]{geometry}
+
+\usepackage[
+    top=12mm,
+    bottom=18mm,
+    inner=15mm,
+    outer=12mm
+]{geometry}
+
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{helvet}
 \usepackage[ngerman]{babel}
-\usepackage{scrlayer-scrpage}
-\usepackage{hyperref}
-\usepackage{graphicx}
-\usepackage{xifthen}
-\usepackage{titling}
-\usepackage{float}
-\usepackage{eso-pic}
-\usepackage{booktabs}
-\usepackage{wrapfig}
-\usepackage{array}
+\usepackage{ebgaramond}
+\usepackage{helvet}
 \usepackage{shadowtext}
-\usepackage{scrhack}
-
-\title{Glutenfrei 1}
-\author{Florian Greistorfer}
-\date{}
-
-\makeatletter
-\let\newtitle\@title
-\let\newauthor\@author
-\let\newdate\@date
-\makeatother
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{wrapfig}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{tabularx}
+\usepackage{eso-pic}
+\usepackage{enumitem}
+\usepackage{paracol}
 
 \setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
 
-% Hintergrundbild
+\definecolor{recipeprimary}{HTML}{BAA7B0}
+\definecolor{recipeaccent}{HTML}{B2ABBF}
+\definecolor{lightaccent}{HTML}{B1B5C8}
+
+
+
+\newlist{recipeenum}{enumerate}{1}
+
+\setlist[recipeenum]{
+    label=\textcolor{lightaccent}{\fontsize{24}{24}\selectfont\arabic*.},
+    leftmargin=1cm,
+    labelsep=1em,
+    itemsep=1.2em,
+    align=left
+}
+
+% --------------------------------------------------
+% LINKS
+% --------------------------------------------------
+
+\usepackage[
+    colorlinks=true,
+    linkcolor=recipeprimary,
+    urlcolor=recipeaccent
+]{hyperref}
+
+% --------------------------------------------------
+% HEADER / FOOTER
+% --------------------------------------------------
+
+\usepackage{scrlayer-scrpage}
+
+\clearpairofpagestyles
+\ofoot{\pagemark}
+
+% --------------------------------------------------
+% RECIPE TITLE
+% --------------------------------------------------
+
+\newcommand{\RecipeTitle}[1]
+{
+    \stepcounter{section}
+    \addcontentsline{toc}{section}{#1}
+    \markboth{}{}
+    {\color{recipeprimary}
+    \sffamily
+    \bfseries
+    \fontsize{20}{24}\selectfont
+    #1\par}
+
+    \vspace{1em}
+}
+
+% --------------------------------------------------
+% INFO BOX
+% --------------------------------------------------
+
+\newcommand{\RecipeInfoBox}[2]{%
+\fbox{%
+\parbox[c][1.4cm][c]{1.8cm}{%
+\centering
+{\tiny #1}\\
+\textbf{\small #2}
+}}
+}
+
+\newcommand{\RecipeInfo}[4]{
+\begin{center}
+\begin{tabular}{cccc}
+\RecipeInfoBox{Zeit}{#1} &
+\RecipeInfoBox{Art}{#2} &
+\RecipeInfoBox{Ofen}{#3} &
+\RecipeInfoBox{Port.}{#4}
+\end{tabular}
+\end{center}
+}
+
+
+% --------------------------------------------------
+% INGREDIENTS
+% --------------------------------------------------
+
+\newenvironment{ingredients}[1][]
+{
+    \switchcolumn
+    % \begin{minipage}[t]{0.36\textwidth}
+    {\color{recipeaccent}
+    \sffamily
+    \Large\bfseries Zutaten\par}
+
+    \vspace{0.5em}
+
+    \ifx#1\empty
+    \else
+        {\bfseries #1}
+
+        \vspace{0.5em}
+    \fi
+
+    \begin{tabular}{r@{\,}l p{3.25cm}}
+}{
+    \end{tabular}
+    % \end{minipage}
+}
+
+% --------------------------------------------------
+% CHAPTER
+% --------------------------------------------------
+
 \newcommand\BackgroundPic[1]{%
 \put(0,0){%
 \parbox[b][\paperheight]{\paperwidth}{%
@@ -61,54 +167,60 @@ final
 \color[HTML]{000000}
 }
 
-% Switch implementation
-\newcommand{\ifequals}[3]{\ifthenelse{\equal{#1}{#2}}{#3}{}}
-\newcommand{\case}[2]{#1 #2} % Dummy, so \renewcommand has something to overwrite...
-\newenvironment{switch}[1]{\renewcommand{\case}{\ifequals{#1}}}{}
+% --------------------------------------------------
+% PREPARATION TITLE
+% --------------------------------------------------
 
-\newcommand{\ofen}[3]{
-    \begin{figure}[H]
-        \begin{switch}{#1}
-            \case{ou}{\includegraphics[width=2em]{icon/oberunter}}
-            \case{hl}{\includegraphics[width=2em]{icon/heissluft}}
-            \case{ul}{\includegraphics[width=2em]{icon/umluft}}
-            \case{o}{\includegraphics[width=2em]{icon/ober}}
-            \case{u}{\includegraphics[width=2em]{icon/unter}}
-            \case{g}{\includegraphics[width=2em]{icon/grill}}
-        \end{switch}
-    \end{figure}
-            \vspace*{-7ex}
-            \hspace{4em}\textbf{#2°C\hspace{2em}#3}
+\newcommand{\PreparationTitle}
+{
+    {\color{recipeaccent}
+    \sffamily
+    \Large\bfseries
+    Zubereitung\par}
+
+    \vspace{1em}
 }
 
-\newenvironment{zutaten}[1][]{
-    \begin{tabular}{r@{\,}l l}
-    \multicolumn{3}{c}{{\bfseries Zutaten\ifx#1\empty\else\ {\mdseries\small\ #1}\fi}} \\
+\newenvironment{preparation}
+{
+    \switchcolumn[0]
+    % \begin{minipage}[t]{0.56\textwidth}
+    \PreparationTitle
+    \begin{recipeenum}
 }{
-    \end{tabular}
+    \end{recipeenum}
+    % \end{minipage}\hfill%
 }
 
-\renewcommand{\thesection}{\arabic{section}.}
-\renewcommand*{\sectionformat}{\thesection\enskip}
-\renewcommand*{\subsectionformat}{\thesubsection\enskip}
-\renewcommand*{\labelenumi}{\textbf{\arabic{enumi}.}}
-\setcounter{tocdepth}{2}
+% --------------------------------------------------
+% RECIPE ENVIRONMENT
+% --------------------------------------------------
 
-\let\stdsection\section
-\renewcommand\section{\clearpage\stdsection}
+\newenvironment{recipe}[1]
+{
+    \clearpage
+
+    \RecipeTitle{#1}
+    \columnratio{0.65}
+    \begin{paracol}{2}
+}
+{
+    \end{paracol}
+}
+
+% --------------------------------------------------
+% DOCUMENT
+% --------------------------------------------------
+
+\title{Glutenfrei 1}
+\author{Florian Greistorfer}
+\date{}
 
 \begin{document}
-\frontmatter
+
 \maketitle
-\clearpairofpagestyles
-\include{copyright}
-\include{dedication}
 \tableofcontents
 
-\mainmatter
-\ofoot[\pagemark]{\pagemark}
-\shadowcolor{black}
-
-\include{content}
+\include{content_new}
 
 \end{document}

@@ -1,0 +1,27 @@
+{
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.jj": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "**/.trunk/*actions/": true,
+        "**/.trunk/*logs/": true,
+        "**/.trunk/*notifications/": true,
+        "**/.trunk/*out/": true,
+        "**/.trunk/*plugins/": true,
+        "**/main.aux": true,
+        "**/main.log": true,
+        "**/main.gz": true,
+        "**/main.out": true,
+        "**/test.aux": true,
+        "**/test.log": true,
+        "**/test.gz": true,
+        "**/test.out": true,
+        "**/main_new.aux": true,
+        "**/main_new.log": true,
+        "**/main_new.gz": true,
+        "**/main_new.out": true
+    }
+}
