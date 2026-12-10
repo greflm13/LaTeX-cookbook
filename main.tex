@@ -15,6 +15,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[ngerman]{babel}
+\usepackage[most]{tcolorbox}
 \usepackage{ebgaramond}
 \usepackage{helvet}
 \usepackage{shadowtext}
@@ -29,6 +30,14 @@
 \usepackage{eso-pic}
 \usepackage{enumitem}
 \usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{xparse}
+
+\makeatletter
+\let\newtitle\@title
+\let\newauthor\@author
+\let\newdate\@date
+\makeatother
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.4em}
@@ -38,8 +47,6 @@
 \definecolor{darkaccent}{HTML}{B1B5C8}
 \definecolor{lightaccent}{HTML}{BFD5E2}
 \definecolor{lighteraccent}{HTML}{C7EBF0}
-
-
 
 \newlist{recipeenum}{enumerate}{1}
 
@@ -51,28 +58,16 @@
     align=left
 }
 
-% --------------------------------------------------
-% LINKS
-% --------------------------------------------------
-
 \usepackage[
     colorlinks=true,
     linkcolor=recipeprimary,
     urlcolor=recipeaccent
 ]{hyperref}
 
-% --------------------------------------------------
-% HEADER / FOOTER
-% --------------------------------------------------
-
 \usepackage{scrlayer-scrpage}
 
 \clearpairofpagestyles
 \ofoot{\pagemark}
-
-% --------------------------------------------------
-% RECIPE TITLE
-% --------------------------------------------------
 
 \newcommand{\RecipeTitle}[1]
 {
@@ -88,39 +83,59 @@
     \vspace{1em}
 }
 
-% --------------------------------------------------
-% INFO BOX
-% --------------------------------------------------
-
-\newcommand{\RecipeInfoBox}[2]{%
-\fbox{%
-\parbox[c][1.4cm][c]{1.8cm}{%
-\centering
-{\tiny #1}\\
-\textbf{\small #2}
-}}
+\makeatletter
+\newcommand{\ofenicon}[1]{%
+  \csname ofenicon@#1\endcsname
 }
 
-\newcommand{\RecipeInfo}[4]{
+\newcommand{\ofenicon@ou}{\includegraphics[height=1.2em]{icon/oberunter}}
+\newcommand{\ofenicon@hl}{\includegraphics[height=1.2em]{icon/heissluft}}
+\newcommand{\ofenicon@ul}{\includegraphics[height=1.2em]{icon/umluft}}
+\newcommand{\ofenicon@o}{\includegraphics[height=1.2em]{icon/ober}}
+\newcommand{\ofenicon@u}{\includegraphics[height=1.2em]{icon/unter}}
+\newcommand{\ofenicon@g}{\includegraphics[height=1.2em]{icon/grill}}
+\makeatother
+
+\newcommand{\RecipeInfoBox}[2]{%
+\begin{tcolorbox}[
+  width=3cm,
+  height=1.5cm,
+  colback=white,
+  colframe=recipeaccent,
+  arc=2mm,
+  boxrule=0.3pt,
+  left=0mm,
+  right=0mm,
+  top=0mm,
+  bottom=0mm,
+  halign=center,
+  valign=center
+]
+\color{recipeaccent}
+\centering
+{#1}\par
+{#2}
+\end{tcolorbox}
+}
+
+
+\NewDocumentCommand{\RecipeInfo}{m m m o}{
 \begin{center}
-\begin{tabular}{cccc}
-\RecipeInfoBox{Zeit}{#1} &
-\RecipeInfoBox{Art}{#2} &
-\RecipeInfoBox{Ofen}{#3} &
-\RecipeInfoBox{Port.}{#4}
+\color{recipeaccent}
+\begin{tabular}{ccc}
+\RecipeInfoBox{}{#3} &
+\RecipeInfoBox{\ofenicon{#1}}{#2°C}
+\IfValueT{#4}{
+&
+\RecipeInfoBox{}{#4}
+}
 \end{tabular}
 \end{center}
 }
 
-
-% --------------------------------------------------
-% INGREDIENTS
-% --------------------------------------------------
-
 \newenvironment{ingredients}[1][]
 {
     \switchcolumn
-    % \begin{minipage}[t]{0.36\textwidth}
     {\color{darkaccent}
     \sffamily
     \Large\bfseries Zutaten\par}
@@ -137,12 +152,7 @@
     \begin{tabular}{r@{\,}l p{3.25cm}}
 }{
     \end{tabular}
-    % \end{minipage}
 }
-
-% --------------------------------------------------
-% CHAPTER
-% --------------------------------------------------
 
 \newcommand\BackgroundPic[1]{%
 \put(0,0){%
@@ -169,10 +179,6 @@
 \color[HTML]{000000}
 }
 
-% --------------------------------------------------
-% PREPARATION TITLE
-% --------------------------------------------------
-
 \newcommand{\PreparationTitle}
 {
     {\color{darkaccent}
@@ -186,42 +192,53 @@
 \newenvironment{preparation}
 {
     \switchcolumn[0]
-    % \begin{minipage}[t]{0.56\textwidth}
     \PreparationTitle
     \begin{recipeenum}
 }{
     \end{recipeenum}
-    % \end{minipage}\hfill%
 }
 
-% --------------------------------------------------
-% RECIPE ENVIRONMENT
-% --------------------------------------------------
-
-\newenvironment{recipe}[1]
+\NewDocumentEnvironment{recipe}{m O{}}
 {
-    \clearpage
+  \clearpage
+  \RecipeTitle{#1}
 
-    \RecipeTitle{#1}
-    \columnratio{0.65}
-    \begin{paracol}{2}
+  \if\relax\detokenize{#2}\relax
+  \else
+    \RecipeInfo#2
+  \fi
+
+  \columnratio{0.65}
+  \begin{paracol}{2}
 }
 {
-    \end{paracol}
+  \end{paracol}
 }
 
-% --------------------------------------------------
-% DOCUMENT
-% --------------------------------------------------
+\renewcommand{\thesection}{\arabic{section}.}
+\renewcommand*{\sectionformat}{\thesection\enskip}
+\renewcommand*{\subsectionformat}{\thesubsection\enskip}
+\renewcommand*{\labelenumi}{\textbf{\arabic{enumi}.}}
+\setcounter{tocdepth}{2}
+
+\let\stdsection\section
+\renewcommand\section{\clearpage\stdsection}
 
 \title{Glutenfrei 1}
 \author{Florian Greistorfer}
 \date{}
 
 \begin{document}
-
+\frontmatter
 \maketitle
+\clearpairofpagestyles
+\include{copyright}
+\include{dedication}
 \tableofcontents
+
+\mainmatter
+\ofoot[\pagemark]{\pagemark}
+\shadowcolor{black}
 
 \include{content}
 

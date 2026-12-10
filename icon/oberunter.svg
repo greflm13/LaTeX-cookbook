@@ -43,7 +43,7 @@
      id="layer1"
      transform="translate(7.5,7.5)">
     <rect
-       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:15;stroke-linejoin:round;stroke-dasharray:none"
+       style="fill:none;fill-rule:evenodd;stroke:#B2ABBF;stroke-width:15;stroke-linejoin:round;stroke-dasharray:none"
        id="rect1"
        width="210"
        height="210"
@@ -52,11 +52,11 @@
        rx="21.319307"
        ry="21.319307" />
     <path
-       style="fill:none;stroke:#000000;stroke-width:14.6133;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4.5;stroke-dasharray:none;stroke-opacity:1"
+       style="fill:none;stroke:#B2ABBF;stroke-width:14.6133;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4.5;stroke-dasharray:none;stroke-opacity:1"
        d="M 27.118259,34.99965 H 182.88174"
        id="path1" />
     <path
-       style="fill:none;stroke:#000000;stroke-width:14.6133;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4.5;stroke-dasharray:none;stroke-opacity:1"
+       style="fill:none;stroke:#B2ABBF;stroke-width:14.6133;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4.5;stroke-dasharray:none;stroke-opacity:1"
        d="M 27.11826,174.99965 H 182.88174"
        id="path1-7" />
   </g>

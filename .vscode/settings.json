@@ -22,6 +22,10 @@
         "**/main_new.aux": true,
         "**/main_new.log": true,
         "**/main_new.gz": true,
-        "**/main_new.out": true
+        "**/main_new.out": true,
+        "**/content.aux": true,
+        "**/content.log": true,
+        "**/content.gz": true,
+        "**/content.out": true
     }
 }
